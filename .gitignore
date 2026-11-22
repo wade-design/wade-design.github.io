@@ -1,0 +1,5 @@
+# Track only the portfolio files listed here.
+*
+!/.gitignore
+!/CNAME
+!/index.html
