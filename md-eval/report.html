@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><title>MD Eval | Report</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+main {padding:34px 0 70px} h1,h2,h3{margin:30px 0 14px;scroll-margin-top:24px}p{margin:8px 0} .table{overflow-x:auto;margin:20px 0 40px;border:1px solid var(--line);border-radius:8px} table{width:100%;min-width:800px;text-align:left;border-collapse:collapse;font-size:14px} th{background:#e9e9df} th,td{padding:12px;border-bottom:1px solid var(--line)} tr:last-child td{border:0} </style></head><body><main><nav aria-label="Report" style="justify-content:space-between"><a href="./">← MD Eval</a><a class="project-source" href="https://github.com/wade-design/md-eval" aria-label="MD Eval source code">Source <span aria-hidden="true">↗</span></a></nav>
+<p>MD: <strong>4/36 failed; 32/36 passed.</strong></p>
+<p>No-MD: <strong>7/36 failed; 29/36 passed.</strong></p>
+<h1 id="product-a:-fresh-starlette-md-versus-no-md-report">Product A: fresh Starlette MD versus No-MD report</h1>
+<h2 id="failures">Failures</h2>
+<div class="table"><table>
+<tr><th>Scope</th><th>Attempt</th><th>Task</th><th>Repeat</th><th>Arm</th><th>Reason</th><th>Mechanical code</th><th>Termination</th></tr>
+<tr><td>raw invocation</td><td>pair-07-r1-a1-control</td><td>confirm-starlette-background-exception</td><td>1</td><td>No-MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+<tr><td>raw invocation</td><td>pair-07-r2-a2-control</td><td>confirm-starlette-background-exception</td><td>2</td><td>No-MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+<tr><td>raw invocation</td><td>pair-05-r1-a2-candidate</td><td>confirm-starlette-exception-context</td><td>1</td><td>MD</td><td>mechanical checker did not resolve the task</td><td>checker_unresolved</td><td>normal_incorrect_completion</td></tr>
+<tr><td>raw invocation</td><td>pair-12-r1-a1-candidate</td><td>confirm-starlette-malformed-host</td><td>1</td><td>MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+<tr><td>raw invocation</td><td>pair-12-r1-a2-control</td><td>confirm-starlette-malformed-host</td><td>1</td><td>No-MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+<tr><td>raw invocation</td><td>pair-12-r2-a2-candidate</td><td>confirm-starlette-malformed-host</td><td>2</td><td>MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+<tr><td>raw invocation</td><td>pair-12-r2-a1-control</td><td>confirm-starlette-malformed-host</td><td>2</td><td>No-MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+<tr><td>raw invocation</td><td>pair-03-r2-a1-control</td><td>confirm-starlette-state-mapping</td><td>2</td><td>No-MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+<tr><td>raw invocation</td><td>pair-01-r1-a2-control</td><td>full-starlette-websocket-denial</td><td>1</td><td>No-MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+<tr><td>raw invocation</td><td>pair-01-r2-a2-candidate</td><td>full-starlette-websocket-denial</td><td>2</td><td>MD</td><td>mechanical checker did not resolve the task</td><td>checker_unresolved</td><td>normal_incorrect_completion</td></tr>
+<tr><td>raw invocation</td><td>pair-01-r2-a1-control</td><td>full-starlette-websocket-denial</td><td>2</td><td>No-MD</td><td>subject exceeded the fixed execution timeout</td><td>subject_timeout</td><td>subject_timeout</td></tr>
+</table></div>
+<h2 id="eligible-complete-tasks">Eligible complete tasks</h2>
+<p>Eligible task count: <strong>13/18</strong>.</p>
+<p>A task contributes only when both paired repeats pass jointly for MD and No-MD; a lone surviving repeat is never analyzed.</p>
+<h3 id="exclusions">Exclusions</h3>
+<div class="table"><table>
+<tr><th>Task</th><th>Usable paired repeats</th><th>Reasons</th></tr>
+<tr><td>full-starlette-websocket-denial</td><td>0/2</td><td>repeat 2: No-MD did not pass: subject_timeout, No-MD token telemetry is missing or invalid, MD did not pass: checker_unresolved; repeat 1: No-MD did not pass: subject_timeout, No-MD token telemetry is missing or invalid</td></tr>
+<tr><td>confirm-starlette-state-mapping</td><td>1/2</td><td>repeat 2: No-MD did not pass: subject_timeout, No-MD token telemetry is missing or invalid</td></tr>
+<tr><td>confirm-starlette-exception-context</td><td>1/2</td><td>repeat 1: MD did not pass: checker_unresolved</td></tr>
+<tr><td>confirm-starlette-background-exception</td><td>0/2</td><td>repeat 2: No-MD did not pass: subject_timeout, No-MD token telemetry is missing or invalid; repeat 1: No-MD did not pass: subject_timeout, No-MD token telemetry is missing or invalid</td></tr>
+<tr><td>confirm-starlette-malformed-host</td><td>0/2</td><td>repeat 1: MD did not pass: subject_timeout, MD token telemetry is missing or invalid, No-MD did not pass: subject_timeout, No-MD token telemetry is missing or invalid; repeat 2: No-MD did not pass: subject_timeout, No-MD token telemetry is missing or invalid, MD did not pass: subject_timeout, MD token telemetry is missing or invalid</td></tr>
+</table></div>
+<h2 id="complete-task-inference">Complete-task inference</h2>
+<p>Negative resource change favors MD.</p>
+<div class="table"><table>
+<tr><th>Endpoint</th><th>Eligible tasks</th><th>Effect (MD vs No-MD)</th><th>95% change CI</th><th>Two-sided p</th><th>Classification</th></tr>
+<tr><td>Wall</td><td>13</td><td>-46.3731%</td><td>-53.8057%–-37.7445%</td><td>9.8247125e-07</td><td><strong>significantly favorable</strong></td></tr>
+<tr><td>Token</td><td>13</td><td>-35.3073%</td><td>-45.2952%–-23.4958%</td><td>0.00010583914</td><td><strong>significantly favorable</strong></td></tr>
+</table></div></main></body></html>

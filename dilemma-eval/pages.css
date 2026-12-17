@@ -1,0 +1,47 @@
+:root { color-scheme:dark; background:#18231e; color:#eaf2df; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+body { margin:0; }
+main { max-width:1680px;margin:0 auto; }
+#dilemma-huddle-scene { padding:28px;border-radius:0; }
+#dilemma-huddle-scene .s-brandbar { display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding-right:0;gap:20px; }
+#dilemma-huddle-scene .s-brand { justify-self:start;min-width:0;max-width:100%;color:var(--s-ink);text-decoration:none; }
+#dilemma-huddle-scene .s-brand svg { flex:none; }
+#dilemma-huddle-scene .s-maritime-credit { grid-column:3;grid-row:1;justify-self:end;display:flex;flex-direction:column;justify-content:center;min-height:44px;gap:2px;color:var(--s-ink);text-decoration:none;line-height:1.15; }
+#dilemma-huddle-scene .s-made-with { font-size:12px;color:var(--s-muted); }
+#dilemma-huddle-scene .s-maritime-name { display:flex;align-items:center;gap:6px;font-size:18px;font-weight:650; }
+#dilemma-huddle-scene .s-maritime-credit:hover .s-maritime-name { text-decoration:underline;text-underline-offset:3px; }
+
+#dilemma-huddle-scene .s-site-nav { grid-column:2;grid-row:1;justify-self:center;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center;max-width:100%; }
+#dilemma-huddle-scene .s-site-nav a { display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid var(--s-line);border-radius:9px;background:var(--s-field);color:var(--s-ink);text-decoration:none;box-shadow:0 2px 0 #0003; }
+#dilemma-huddle-scene .s-site-nav a:hover { background:var(--s-pad);border-color:var(--s-muted); }
+#dilemma-huddle-scene .s-site-nav a:focus-visible { border-color:#8acbff; }
+#dilemma-huddle-scene .s-site-nav a:active { transform:translateY(1px);box-shadow:none; }
+#dilemma-huddle-scene .s-site-nav a[aria-current=page] { background:var(--s-button);border-color:var(--s-button);color:var(--s-button-text);font-weight:600; }
+#dilemma-huddle-scene h1 { margin-top:24px; }
+#dilemma-huddle-scene .s-practice { display:block;font-size:11px;font-weight:400;color:var(--s-muted);max-width:100px; }
+#dilemma-huddle-scene button,#dilemma-huddle-scene summary,#dilemma-huddle-scene select { cursor:pointer; }
+#dilemma-huddle-scene button:disabled { cursor:default;opacity:.4; }
+#dilemma-huddle-scene a:focus-visible,#dilemma-huddle-scene button:focus-visible,#dilemma-huddle-scene select:focus-visible,#dilemma-huddle-scene summary:focus-visible { outline:3px solid #8acbff;outline-offset:4px; }
+.site-footer { display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;max-width:1624px;margin:0 auto;padding:20px 28px 32px;color:#b0beaa;font-size:12px; }
+.site-footer a { color:#8acbff;text-underline-offset:3px; }
+.s-skip { position:absolute;top:8px;left:8px;transform:translateY(-200%);z-index:20;background:#e1edca;color:#26372b;padding:12px; }
+.s-skip:focus { transform:none; }
+@media(max-width:900px) {
+ #dilemma-huddle-scene .s-brandbar { grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:16px; }
+ #dilemma-huddle-scene .s-maritime-credit { grid-column:2; }
+ #dilemma-huddle-scene .s-site-nav { grid-column:1 / -1;grid-row:2; }
+}
+@media(max-width:650px) { #dilemma-huddle-scene { padding:16px; } #dilemma-huddle-scene .s-site-nav a { padding:8px 10px; } .site-footer { padding:16px; } }
+
+#dilemma-huddle-scene .s-game label { display:block;font-size:11px;color:var(--s-muted);margin-bottom:4px; }
+#dilemma-huddle-scene .s-game .s-practice { max-width:none;margin-top:5px; }
+#dilemma-huddle-scene .s-run-outcome,#dilemma-huddle-scene .s-load-status { margin:12px 0;color:var(--s-muted);font-size:12px; }
+/* Keep the established connected steps readable for the six-round recording. */
+#dilemma-huddle-scene[data-page="replay"] .s-top { flex-wrap:wrap; }
+#dilemma-huddle-scene[data-page="replay"] .s-journey { flex-basis:100%; }
+#dilemma-huddle-scene[data-page="replay"] .s-steps { grid-template-columns:repeat(9,minmax(0,1fr)); }
+#dilemma-huddle-scene[data-long-game="true"] .s-steps { grid-template-columns:repeat(8,minmax(0,1fr)); }
+#dilemma-huddle-scene[data-long-game="true"] .s-steps li:nth-child(8n)::after { display:none; }
+#dilemma-huddle-scene[data-long-game="true"] .s-steps li:last-child { grid-column:span 2; }
+#dilemma-huddle-scene[data-round-count="1"] .s-steps { grid-template-columns:repeat(5,minmax(0,1fr)); }
+#dilemma-huddle-scene[data-round-count="2"] .s-steps { grid-template-columns:repeat(7,minmax(0,1fr)); }
+@media(max-width:1150px) { #dilemma-huddle-scene[data-page="replay"] .s-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }

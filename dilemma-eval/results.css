@@ -1,0 +1,36 @@
+#dilemma-huddle-scene[data-page="results"] .results-hero { margin:36px 0 24px; }
+#dilemma-huddle-scene[data-page="results"] h1 { margin:0;font-size:clamp(32px,4.5vw,52px);line-height:1.12;font-weight:650;letter-spacing:-1px; }
+#dilemma-huddle-scene[data-page="results"] .results-scores { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px; }
+#dilemma-huddle-scene[data-page="results"] .results-score { min-width:0;padding:24px;border:2px solid var(--s-line);border-top:5px solid var(--s-orange);border-radius:18px;background:var(--s-field); }
+#dilemma-huddle-scene[data-page="results"] .results-score[data-score-team="hermes"] { border-top-color:var(--s-blue); }
+#dilemma-huddle-scene[data-page="results"] .results-score[data-winner="true"] { border-color:var(--s-gold); }
+#dilemma-huddle-scene[data-page="results"] .results-team-status { display:block;color:var(--s-muted);font-size:14px;margin-bottom:7px; }
+#dilemma-huddle-scene[data-page="results"] .results-score h2 { font-size:24px;font-weight:600; }
+#dilemma-huddle-scene[data-page="results"] .results-amount { margin-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap; }
+#dilemma-huddle-scene[data-page="results"] .results-award { font-size:clamp(32px,4vw,48px);font-weight:650;letter-spacing:-1px; }
+#dilemma-huddle-scene[data-page="results"] .results-amount span { margin-left:7px;font-size:18px; }
+#dilemma-huddle-scene[data-page="results"] .results-breakdown { margin-top:32px; }
+#dilemma-huddle-scene[data-page="results"] .results-breakdown h2 { font-size:26px;font-weight:550;margin-bottom:12px; }
+#dilemma-huddle-scene[data-page="results"] .results-table-wrap { overflow-x:auto; }
+#dilemma-huddle-scene[data-page="results"] table { width:100%;border-collapse:collapse;font-size:16px; }
+#dilemma-huddle-scene[data-page="results"] th,#dilemma-huddle-scene[data-page="results"] td { padding:15px 14px;text-align:left;border-bottom:1px solid var(--s-line);vertical-align:top; }
+#dilemma-huddle-scene[data-page="results"] thead th { color:var(--s-muted);font-size:14px;font-weight:500; }
+#dilemma-huddle-scene[data-page="results"] td[data-team] { font-variant-numeric:tabular-nums;white-space:nowrap; }
+#dilemma-huddle-scene[data-page="results"] a:not(.s-brand,.s-site-nav a,.s-maritime-credit,.s-button) { color:#8acbff;text-underline-offset:3px; }
+#dilemma-huddle-scene[data-page="results"] .results-provenance { margin-top:22px;max-width:900px; }
+#dilemma-huddle-scene[data-page="results"] .results-provenance p { color:var(--s-muted);font-size:14px;margin-top:10px; }
+@media(max-width:650px) {
+ #dilemma-huddle-scene[data-page="results"] .results-hero { margin-top:26px; }
+ #dilemma-huddle-scene[data-page="results"] .results-scores { grid-template-columns:1fr;gap:12px; }
+ #dilemma-huddle-scene[data-page="results"] .results-score { padding:18px; }
+ #dilemma-huddle-scene[data-page="results"] .results-award { font-size:34px; }
+ #dilemma-huddle-scene[data-page="results"] .results-table-wrap { overflow:visible; }
+ #dilemma-huddle-scene[data-page="results"] table,#dilemma-huddle-scene[data-page="results"] tbody { display:block; }
+ #dilemma-huddle-scene[data-page="results"] thead { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
+ #dilemma-huddle-scene[data-page="results"] tr { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px;padding:16px;border:1px solid var(--s-line);border-radius:12px;background:var(--s-field); }
+ #dilemma-huddle-scene[data-page="results"] td,#dilemma-huddle-scene[data-page="results"] th { border:0;padding:0; }
+ #dilemma-huddle-scene[data-page="results"] td[data-team] { white-space:normal;overflow-wrap:normal; }
+ #dilemma-huddle-scene[data-page="results"] td[data-team]::before { content:'OpenClaw';display:block;font-size:12px;color:var(--s-muted); }
+ #dilemma-huddle-scene[data-page="results"] td[data-team="hermes"]::before { content:'Hermes'; }
+ #dilemma-huddle-scene[data-page="results"] td:last-child { grid-column:1 / -1; }
+}

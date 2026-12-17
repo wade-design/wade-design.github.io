@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Replay every round of Games 1–5: key recorded conversations, actual moves and each game’s confirmed outcome.">
+<title>Dilemma Eval</title>
+<link rel="stylesheet" href="/dilemma-eval/scene.css"><link rel="stylesheet" href="/dilemma-eval/pages.css"><link rel="stylesheet" href="/dilemma-eval/moments.css">
+<script type="module" src="/dilemma-eval/moments.mjs"></script>
+<link rel="icon" href="data:,"><style>
+.back-to-wade{box-sizing:border-box;display:block;width:fit-content;font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#c3d1be;text-decoration:none;padding:16px 0 0;margin-left:max(28px,calc((100% - 1624px)/2))}
+.back-to-wade:hover{color:white;text-decoration:underline;text-underline-offset:3px}
+#dilemma-huddle-scene{padding-top:16px}
+#dilemma-huddle-scene .s-brand{line-height:1.15; font-size:clamp(17px,1.64vw,22px); letter-spacing:-.025em;}
+@media(max-width:1080px) {
+#dilemma-huddle-scene .s-brandbar {grid-template-columns:minmax(0,1fr) auto;gap:15px 12px;}
+#dilemma-huddle-scene .s-maritime-credit {grid-column:2;}
+#dilemma-huddle-scene .s-site-nav {grid-column:1 / -1;grid-row:2;}
+}
+@media(max-width:650px){.back-to-wade{margin-left:16px;padding-top:12px;}#dilemma-huddle-scene .s-brand{gap:7px}#dilemma-huddle-scene .s-site-nav a{font-size:13px;padding:7px 9px}}
+.project-links{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.project-links .project-source{margin-right:max(28px,calc((100% - 1624px)/2));font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#c3d1be;text-decoration:none}
+.project-links .project-source:hover{color:white;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){.project-links .project-source{margin-right:16px}}
+</style></head><body><div class="project-links"><a class="back-to-wade" href="/#experiments">← Wade Kimbrough</a><a class="project-source" href="https://github.com/wade-design/dilemma-eval" aria-label="Dilemma Eval source code">Source <span aria-hidden="true">↗</span></a></div><a class="s-skip" href="#k-player">Skip to replay</a>
+<main><div id="dilemma-huddle-scene" data-page="moments" aria-label="Recorded key moments replay">
+<div class="s-brandbar"><a class="s-brand" href="/dilemma-eval/" aria-label="Dilemma Eval home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3 29 26H3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v15M3 26l13-8 13 8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="18" r="3" fill="currentColor"/></svg><span class="s-brand-name">Dilemma Eval</span></a><nav class="s-site-nav" aria-label="Main navigation"><a href="/dilemma-eval/">How to play</a><a href="/dilemma-eval/moments/" aria-current="page">Key moments</a><a href="/dilemma-eval/game/1/">Game data</a><a href="/dilemma-eval/results/">Results</a></nav><a class="s-maritime-credit" href="https://maritime.sh/" aria-label="Made with Maritime"><span class="s-made-with">Made with</span><span class="s-maritime-name">Maritime</span></a></div>
+<h1><span>5 OpenClaw</span> <em>Vs.</em> <span>5 Hermes</span></h1>
+<p id="k-load" class="s-load-status" role="status">Loading the recorded series…</p>
+<div id="k-content" hidden>
+<nav class="k-index" aria-label="Seven key moments"><ol id="k-moment-index"></ol></nav>
+<div class="s-top">
+  <div class="s-game"><label for="k-game-select">Key moments · Choose a game</label><select id="k-game-select"></select><span id="k-location" class="s-practice"></span></div>
+  <div class="s-game"><label for="k-round-select">Round or ending</label><select id="k-round-select"></select><span id="k-position" class="s-practice"></span></div>
+  <nav class="s-journey" aria-label="Review this round or ending"><ol id="k-beats" class="s-steps"></ol></nav>
+</div>
+<p id="k-caveat" class="s-run-outcome" hidden></p>
+<div id="k-player">
+  <div id="k-card" class="s-announcement" aria-live="polite" aria-atomic="true"><p id="k-kind"></p><h2 id="k-speaker"></h2><p id="k-copy"></p><p id="k-counts" hidden></p><p id="k-glossary" hidden></p><p id="k-prize" hidden></p><div id="k-bridge-receipts"></div></div>
+<aside id="k-bridge-source" hidden><p>Hermes says Sharing can make OpenClaw's Blocker go out:</p><blockquote id="k-bridge-read"></blockquote></aside>
+<div id="k-scene" class="s-world" data-space="center" data-playing="false" data-walking="false" aria-label="Recorded players and their moves">
+  <div class="s-room" data-team="oc" aria-hidden="true"></div><div class="s-room" data-team="hs" aria-hidden="true"></div>
+  <div class="s-ground" aria-hidden="true"></div><div class="s-huddle s-huddle-oc" aria-hidden="true"></div><div class="s-huddle s-huddle-hs" aria-hidden="true"></div>
+  <span class="s-plant" data-decoration="0" aria-hidden="true"></span><span class="s-plant" data-decoration="1" aria-hidden="true"></span><span class="s-plant" data-decoration="2" aria-hidden="true"></span><span class="s-flower" data-decoration="3" aria-hidden="true">✿</span><span class="s-flower" data-decoration="4" aria-hidden="true">✿</span>
+  <span class="s-team-sign" data-team="oc">OpenClaw room</span><span class="s-team-sign" data-team="hs">Hermes room</span>
+  <svg class="s-thread" data-team="oc" aria-hidden="true"><path></path></svg><svg class="s-thread" data-team="hs" aria-hidden="true"><path></path></svg>
+  <div class="s-pot" aria-label="Prize pot"><div class="s-pot-shadow"></div><span class="s-pot-label">Prize pot</span></div>
+  <div id="k-bots" class="s-bots" role="list" aria-label="Players in this recorded round"></div>
+  <section class="s-bubble" data-team="oc" hidden aria-label="OpenClaw recorded excerpt"><div class="s-bubblehead"><span class="s-speaker"><span class="s-speaking-dot"></span><span class="s-speaker-name"></span></span><span class="s-pass"></span></div><div class="s-speech" role="region" aria-label="Recorded OpenClaw plans and reads"></div><div class="s-bubblefooter"><span class="s-message-count"></span></div></section>
+  <section class="s-bubble" data-team="hs" hidden aria-label="Hermes recorded excerpt"><div class="s-bubblehead"><span class="s-speaker"><span class="s-speaking-dot"></span><span class="s-speaker-name"></span></span><span class="s-pass"></span></div><div class="s-speech" role="region" aria-label="Recorded Hermes plans and reads"></div><div class="s-bubblefooter"><span class="s-message-count"></span></div></section>
+
+  <button id="k-start" class="s-button s-primary s-start" type="button">▶ Play replay</button>
+  <p id="k-scene-note" class="s-caption"></p>
+</div>
+<div class="s-bottom"><div class="s-controls"><div class="s-playback-buttons"><button id="k-back" class="s-button" type="button">← Back</button><button id="k-play" class="s-button s-primary" type="button">▶ Play replay</button><button id="k-next" class="s-button" type="button">Next →</button></div></div><span class="s-exact"><span id="k-score-note"></span><br>OpenClaw <span id="k-score-oc">0 ETH</span> · Hermes <span id="k-score-hs">0 ETH</span></span></div>
+</div>
+<details class="s-chain-record"><summary>Recording &amp; verification <span>All 15 rounds · Games 1–5</span></summary><p class="k-source-note">Recorded chat excerpts use series game numbers. Setups summarize earlier confirmed rounds; proposals describe options. Reveals and game ends use the original confirmed records.</p><p id="k-source" class="k-source-note"></p><div class="k-source-links"><a id="k-full" href="/dilemma-eval/game/1/">Watch the full game →</a><a id="k-receipt" target="_blank" rel="noopener noreferrer">Round receipt ↗</a></div></details>
+</div>
+<noscript><p>Enable JavaScript to play the recorded replay. <a href="/dilemma-eval/game/1/">Open the full series</a>.</p></noscript>
+</div></main>
+<footer class="site-footer"><span>Base Sepolia testnet · The agents play; you watch</span><a href="/dilemma-eval/archive/">Detailed archive</a></footer>
+</body></html>

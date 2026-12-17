@@ -1,0 +1,69 @@
+/* The replay uses the same scene, selectors, connected steps and rail as game.html. */
+#dilemma-huddle-scene[data-page="moments"] .s-top { flex-wrap:wrap; }
+#dilemma-huddle-scene[data-page="moments"] .s-journey { flex-basis:100%; }
+#dilemma-huddle-scene[data-page="moments"] .s-steps { grid-template-columns:repeat(var(--k-step-count,5),minmax(0,1fr)); }
+#dilemma-huddle-scene[data-page="moments"] .s-game select { min-width:150px;max-width:100%; }
+#dilemma-huddle-scene[data-page="moments"] .s-bottom { position:sticky;bottom:0;z-index:12;background:var(--s-bg);padding-bottom:10px; }
+#dilemma-huddle-scene[data-page="moments"] .s-bottom .s-exact { text-align:right;font-variant-numeric:tabular-nums; }
+#dilemma-huddle-scene[data-page="moments"] #k-kind { font-size:11px;letter-spacing:.5px;text-transform:uppercase; }
+#dilemma-huddle-scene[data-page="moments"] .s-world[data-stage="winner"] #k-kind { display:none; }
+#dilemma-huddle-scene[data-page="moments"] .s-bubble[data-active="true"] { outline:2px solid var(--s-body,var(--s-button));outline-offset:2px; }
+#dilemma-huddle-scene[data-page="moments"] .s-bubble[data-team="oc"] { --s-body:var(--s-orange); }
+#dilemma-huddle-scene[data-page="moments"] .s-bubble[data-team="hs"] { --s-body:var(--s-blue); }
+#dilemma-huddle-scene[data-page="moments"] .s-bot[data-winner="true"] .s-name { background:var(--s-gold); }
+#dilemma-huddle-scene[data-page="moments"] .s-world[data-playing="false"] * { animation-play-state:paused!important; }
+#dilemma-huddle-scene[data-page="moments"] .k-source-note { color:var(--s-muted);font-size:12px;line-height:1.6;margin-top:12px; }
+#dilemma-huddle-scene[data-page="moments"] .k-source-links { display:flex;flex-wrap:wrap;gap:16px;margin-top:12px; }
+#dilemma-huddle-scene[data-page="moments"] .k-source-links a { color:#8acbff;text-underline-offset:3px;min-height:38px;display:inline-flex;align-items:center; }
+@media(max-width:1150px) {
+  #dilemma-huddle-scene[data-page="moments"] .s-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #dilemma-huddle-scene[data-page="moments"] .s-steps li:last-child:nth-child(even) { grid-column:auto; }
+}
+@media(max-width:650px) {
+  #dilemma-huddle-scene[data-page="moments"] .s-game { width:100%; }
+  #dilemma-huddle-scene[data-page="moments"] .s-game select { width:100%; }
+  #dilemma-huddle-scene[data-page="moments"] .s-bottom { gap:8px; }
+  #dilemma-huddle-scene[data-page="moments"] .s-bottom .s-exact { text-align:left; }
+}
+
+#dilemma-huddle-scene[data-page="moments"] .k-arc { margin:16px 0;color:var(--s-muted);font-size:17px;max-width:900px; }
+#dilemma-huddle-scene[data-page="moments"] .k-index ol { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:0;margin:0 0 22px;list-style:none; }
+#dilemma-huddle-scene[data-page="moments"] .k-index button { height:100%;width:100%;padding:10px;text-align:left;border:1px solid var(--s-line);border-radius:9px;background:var(--s-field);color:var(--s-ink);font:inherit; }
+#dilemma-huddle-scene[data-page="moments"] .k-index button span { display:block;font-size:12px;color:var(--s-muted);margin-bottom:4px; }
+#dilemma-huddle-scene[data-page="moments"] .k-index button strong { font-size:14px;font-weight:550; }
+#dilemma-huddle-scene[data-page="moments"] .k-index button[aria-current="step"] { border-color:var(--s-gold);background:var(--s-pad); }
+#dilemma-huddle-scene[data-page="moments"] .k-moment-heading { margin:18px 0 12px; }
+#dilemma-huddle-scene[data-page="moments"] #k-situation { font-size:19px;font-weight:600; }
+#dilemma-huddle-scene[data-page="moments"] #k-change { font-size:16px;color:var(--s-muted);margin-top:6px; }
+#dilemma-huddle-scene[data-page="moments"] #k-card { scroll-margin-top:12px;position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 0 12px;padding:22px 24px;text-align:left;border-radius:16px;background:var(--s-field); }
+#dilemma-huddle-scene[data-page="moments"] #k-card h2 { font-size:30px;line-height:1.25;letter-spacing:-.5px;max-width:1050px; }
+#dilemma-huddle-scene[data-page="moments"] #k-card p { font-size:18px;line-height:1.45;margin-top:8px; }
+#dilemma-huddle-scene[data-page="moments"] #k-card #k-kind { font-size:12px;margin-top:0; }
+#dilemma-huddle-scene[data-page="moments"] #k-plan-badges { display:flex;flex-wrap:wrap;gap:8px;margin-top:12px; }
+#dilemma-huddle-scene[data-page="moments"] #k-plan-badges p { padding:6px 10px;border:1px solid var(--s-line);border-radius:8px;font-size:14px;margin:0; }
+#dilemma-huddle-scene[data-page="moments"] #k-plan-badges [data-held="false"] { background:#692e25;color:#fff4da;border-color:#ff8177;font-size:20px;font-weight:650; }
+#dilemma-huddle-scene[data-page="moments"] #k-bridge-receipts { display:flex;gap:16px;flex-wrap:wrap;margin-top:10px; }
+#dilemma-huddle-scene[data-page="moments"] #k-bridge-receipts a { color:#8acbff;min-height:32px;display:inline-flex;align-items:center; }
+#dilemma-huddle-scene[data-page="moments"] .s-bubble { height:284px;scroll-margin-top:12px; }
+#dilemma-huddle-scene[data-page="moments"] .s-speech { overflow:visible; }
+#dilemma-huddle-scene[data-page="moments"] .k-excerpt { margin:0; }
+#dilemma-huddle-scene[data-page="moments"] .k-excerpt + .k-excerpt { margin-top:12px; }
+#dilemma-huddle-scene[data-page="moments"] .k-excerpt cite { display:block;font-size:11px;font-style:normal;color:var(--s-paper-ink);margin-top:6px; }
+#dilemma-huddle-scene[data-page="moments"] .s-bot[data-sharer="true"] { opacity:.35; }
+#dilemma-huddle-scene[data-page="moments"] .s-bot[data-spotlight="true"] .s-name { box-shadow:0 0 0 3px var(--s-gold); }
+@media(max-width:1100px) { #dilemma-huddle-scene[data-page="moments"] .k-index ol { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:650px) {
+ #dilemma-huddle-scene[data-page="moments"] .k-index ol { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #dilemma-huddle-scene[data-page="moments"] #k-card { padding:18px; }
+ #dilemma-huddle-scene[data-page="moments"] #k-card h2 { font-size:24px; }
+ #dilemma-huddle-scene[data-page="moments"] #k-card p { font-size:17px; }
+ #dilemma-huddle-scene[data-page="moments"] .s-world[data-layout="stacked"] .s-bubble { height:300px; }
+}
+
+#dilemma-huddle-scene[data-page="moments"] #k-bridge-read { margin:14px 0 0;padding-left:12px;border-left:3px solid var(--s-blue);font-size:17px; }
+#dilemma-huddle-scene[data-page="moments"] #k-bridge-read cite { display:block;font-size:12px;color:var(--s-muted);font-style:normal;margin-top:5px; }
+
+#dilemma-huddle-scene[data-page="moments"] #k-copy { white-space:pre-line; }
+#dilemma-huddle-scene[data-page="moments"] #k-card #k-glossary { margin-top:12px;font-size:14px;line-height:1.4;color:var(--s-muted); }
+#dilemma-huddle-scene[data-page="moments"] #k-bridge-source { margin:0 0 16px;padding:14px 20px;background:var(--s-field);border-radius:12px; }
+#dilemma-huddle-scene[data-page="moments"] #k-bridge-source > p { font-size:16px; }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wade Kimbrough | Game Designer for Impact</title>
+    <title>Wade Kimbrough</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@
         
         /* Header */
         header {
-            padding: 80px 0 60px;
+            padding: 48px 0 60px;
             border-bottom: 1px solid var(--border);
         }
         
@@ -242,26 +242,31 @@
         .publications {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 20px;
+            max-width: 88ch;
+            padding-inline-start: 1.15em;
         }
-        
-        .publication {
-            padding: 24px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+
+        .publications li {
+            padding-inline-start: 0.28em;
+            text-wrap: pretty;
         }
-        
-        .publication h3 {
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-        }
-        
-        .publication-meta {
-            font-size: 0.9rem;
+
+        .publications li::marker {
             color: var(--muted);
+            font-size: 0.8em;
         }
-        
+
+        .publications a {
+            color: #2058bd;
+            text-underline-offset: 0.18em;
+        }
+
+        .publications a:hover, .publications a:focus-visible {
+            text-decoration: underline;
+            opacity: 1;
+        }
+
         /* Footer */
         footer {
             padding: 48px 0;
@@ -278,7 +283,7 @@
         /* Responsive */
         @media (max-width: 640px) {
             header {
-                padding: 48px 0 40px;
+                padding: 32px 0 40px;
             }
             
             section {
@@ -294,35 +299,248 @@
                 gap: 32px;
             }
         }
+        :where(body > header, body > section:not(#publications), body > footer) { background:var(--paper); color:var(--ink); --paper: #faf9f6; --ink: #1e1c19; --muted: #62656d; --border: #e0ded9; --accent: #2058bd; --accent-light: #e9f0fc; }
+        header { padding: clamp(30px, 3vw, 42px) 0 23px; border-bottom: 0; }
+        header .container { display:flex; flex-direction:column; }
+        .identity { display:contents; }
+        h1 { align-self:flex-start; }
+        header h1 { font-size:clamp(2.32rem,5vw,3.85rem); letter-spacing:-.035em; margin-bottom:4px; }
+        .tagline { font-weight:500; letter-spacing:-.02em; color:#535760; margin-bottom:14px; line-height:1.45; text-wrap:balance; }
+        .tagline span { white-space:nowrap; }
+        .tagline i { font-style: normal; color:#969594; padding-inline:3px; font-weight:400; }
+        .intro { max-width:100%; margin:0; color:#414140; font-size:1rem; line-height:1.56; text-wrap:pretty; }
+        .contact-links { gap:6px 23px; font-size: .95rem; }
+        .contact-links a { padding-block:5px; }
+        @media(min-width:956px) {
+            .identity { display:flex; justify-content:space-between; align-items:center; }
+        }
+        @media(max-width:955px) {
+            .contact-links { order:4; margin-top:14px; }
+        }
+        section:where(:not(#publications)) { padding: 52px 0 60px; }
+        section:where(:not(#publications)) h2 { margin-bottom:30px; letter-spacing:-.025em; gap:22px; font-size:clamp(1.72rem,3.3vw,2.1rem); }
+        section:where(:not(#publications)) h2::after { min-width: 0; }
+        #experiments { padding-block:28px 38px; }
+        #experiments h2 { margin-bottom:22px; }
+        .projects-grid { gap:34px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .project { box-shadow:0 1px 3px #291c0b0a,0 0 0 1px #2a1c0e0e; position:relative; display:flex; flex-direction:column; }
+        .project:hover,.project:focus-within { transform:translateY(-3px);box-shadow:0 9px 24px #432f1310, 0 1px 4px #30160509; }
+        .project-image { display:block; }
+        .project-content { display:flex; flex-direction:column; align-items:flex-start; flex:1; }
+        .project-content p { color:#444542; text-wrap:pretty; font-size:1rem; margin-bottom:18px; line-height:1.55; }
+        .project .project-client { color:var(--muted); font-size:.92rem; margin-bottom:10px; }
+        .project h3 { font-size:1.52rem; letter-spacing:-.018em; margin-bottom:10px; }
+        .tag { font-size: .69rem; padding:3px 9px; font-weight:600; letter-spacing:.065em; }
+        .project-link, .project-links { margin-top:auto; font-size:.97rem; font-weight:600; }
+        #experiments .project-image { height:auto; aspect-ratio:16/7; }
+        #experiments .project-content { padding:19px 23px 21px; }
+        #experiments .project h3 {font-size: clamp(1.45rem,2.3vw,1.75rem); width:100%; margin:0; }
+        #experiments .project-link { display:flex; align-items:center; justify-content:space-between; font:inherit; color:inherit; }
+        #experiments .project-link span::after { content:"→"; color:var(--accent); font:500 1.5rem/1 "DM Sans",sans-serif; }
+        #experiments .project-content p { margin:8px 0 0; }
+        @media (min-width: 706px) {
+            #experiments article:first-child p { max-width: 25em; }
+            #projects .project:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: 42% 1fr;
+            }
+            #projects .project:last-child:nth-child(odd) .project-image {
+                height: 100%;
+                object-position: 35% 30%;
+            }
+            #expertise .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1040px) {
+            #expertise .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap:24px; }
+        }
+        #experiments .project-link::after { content:""; position:absolute; inset:0; }
+        #experiments .project-link span { display:inline-block; transition:transform .2s; margin-left:3px; }
+        #experiments article:hover .project-link span { transform:translateX(4px); }
+        a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+        @media(max-width:800px) {
+            .projects-grid { gap:24px; }
+            #experiments .project-content, .project-content { padding:20px; }
+            #experiments .project-content p { font-size: .96rem; }
+        }
+        @media(max-width:705px) {
+            .projects-grid { grid-template-columns:minmax(0,1fr); gap:28px; }
+            header { padding:26px 0 16px; }
+            :where(:not(#publications)) > .container { padding-inline:clamp(18px, 5vw, 26px); max-width:610px; }
+            .contact-links { font-size:.91rem; gap:4px 16px; }
+            .tagline { font-size:1.075rem; margin-bottom:14px; }
+            .tagline i { padding-inline:0; }
+            section:where(:not(#publications)) { padding:34px 0 40px; }
+            #experiments { padding:24px 0 32px; }
+            section:where(:not(#publications)) h2, #experiments h2 { margin-bottom:21px; gap:15px; }
+            .skills-grid { grid-template-columns:1fr; }
+            #projects h2::after { display:none; }
+        }
+        @media(max-width:360px) {
+            header h1 { font-size: 10.5vw; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            html { scroll-behavior:auto; }
+            .project, #experiments .project-link span { transition:none; }
+            .project:hover,.project:focus-within { transform:none; }
+        }
+        @media (min-width:956px) and (max-height:865px) {
+            header { padding: 26px 0 18px; }
+            header h1 { font-size:3.38rem; }
+            .tagline { margin-bottom: 12px; }
+            #experiments { padding-block: 22px 36px; }
+            #experiments h2 { margin-bottom:18px; }
+            #experiments .project-content { padding: 18px 23px 20px; }
+        }
+
+        /* Keep section headings visible beneath the pinned menu. */
+        html { --nav-height: 3.2rem; }
+        section, article[id], :is(header, section, footer) a { scroll-margin-top: var(--nav-height); }
+        .section-nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            color: #484c54;
+            background: #faf9f6;
+            box-shadow: 0 1px 0 #e0ded9, 0 -1px 0 #e0ded9;
+            font-size: .98rem;
+            font-weight: 500;
+        }
+        .section-nav button { display: none; }
+        #section-links { display: flex; align-items: center; justify-content: space-between; }
+        #section-links a {
+            display: flex;
+            align-items: center;
+            height: var(--nav-height);
+            color: inherit;
+            position: relative;
+            white-space: nowrap;
+        }
+        #section-links a:is([aria-current], :hover, :focus-visible) { color: #2058bd; opacity: 1; }
+        #section-links a:focus-visible { outline-offset: 0; }
+        #section-links [aria-current]::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 -1px;
+            height: 2px;
+            background: currentColor;
+        }
+        @media (max-width: 46rem) {
+            html { --nav-height: 3rem; }
+            .section-nav:not(.ready) { position: static; }
+            #section-links { flex-wrap: wrap; gap: 0 1.2rem; }
+            .section-nav.ready button {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                width: 100%;
+                height: var(--nav-height);
+                font: inherit;
+                color: #2058bd;
+                background: transparent;
+                border: none;
+                cursor: pointer;
+            }
+            .current-section { margin-left: auto; color: #484c54; font-size: .91rem; }
+            .section-nav button[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+            .section-nav.ready #section-links { display: none; }
+            .section-nav:has(button[aria-expanded="true"])::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+            }
+            .section-nav.ready button { position: relative; }
+            .section-nav.ready button[aria-expanded="true"] + #section-links {
+                display: block;
+                position: absolute;
+                inset: 100% 0 auto;
+                padding-inline: 24px;
+                max-height: calc(100dvh - var(--nav-height));
+                overflow-y: auto;
+                background: #faf9f6;
+                box-shadow: 0 10px 16px #241f1514;
+                border-bottom: 1px solid #e0ded9;
+            }
+            @media (max-width: 705px) {
+                .section-nav.ready button[aria-expanded="true"] + #section-links {
+                    padding-inline: max(clamp(18px, 5vw, 26px), (100% - 558px) / 2);
+                }
+            }
+            #section-links a { height: 2.9rem; border-top: 1px solid #e0ded9; }
+            #section-links [aria-current]::after { display: none; }
+        }
     </style>
+    <link rel="icon" href="data:,">
 </head>
 <body>
-    <header>
+    <header id="about">
         <div class="container">
-            <div class="header-content">
-                <div>
-                    <h1>Wade Kimbrough</h1>
-                    <p class="tagline">Game Designer • Serious Games • Design Researcher</p>
-                    <p class="intro">
-                        I design games that change behavior and shift attitudes. My work spans public health, climate adaptation, digital well-being, and civic engagement. For over a decade, I've created play-based interventions for UNICEF, the World Bank, Red Cross Red Crescent Climate Centre, the World Wildlife Fund, DARPA, and the World Economic Forum. My games have reached tens of thousands of people across 20+ countries.
-                    </p>
-                    <div class="contact-links">
-                        <a href="mailto:wade@wadekimbrough.com">✉ wade@wadekimbrough.com</a>
-                        <a href="https://linkedin.com/in/wadekimbrough/" target="_blank">LinkedIn →</a>
-                    </div>
+            <div class="identity">
+                <h1>Wade Kimbrough</h1>
+                <div class="contact-links">
+                    <a href="mailto:wade@wadekimbrough.com">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+                        wade@wadekimbrough.com
+                    </a>
+                    <a href="https://linkedin.com/in/wadekimbrough/" target="_blank" rel="noopener">LinkedIn <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 15.5 15 5M5 5h10v10"/></svg></a>
                 </div>
             </div>
+            <p class="tagline"><span>Serious Game Design</span> <i>/</i> <span>Design Research</span> <i>/</i> Technologist</p>
+            <p class="intro">
+                        I design games that change behavior and shift attitudes. My work spans public health, climate adaptation, digital well-being, and civic engagement. For over a decade, I've created play-based interventions for UNICEF, the World Bank, Red Cross Red Crescent Climate Centre, the World Wildlife Fund, DARPA, and the World Economic Forum. My games have reached tens of thousands of people across 20+ countries.
+                    </p>
+            <p class="intro">Since 2023, I've built AI agents and research tools, including work for UNC-Chapel Hill and Ripple. I also co-organize Boston OpenClaw, a monthly meetup on AI agents.</p>
         </div>
     </header>
 
+    <nav class="section-nav" aria-label="Portfolio sections">
+        <div class="container">
+            <button type="button" aria-expanded="false" aria-controls="section-links">
+                <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+                Sections
+                <span class="current-section" aria-hidden="true"></span>
+                <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5"/></svg>
+            </button>
+            <div id="section-links">
+                <a href="#experiments">AI Experiments</a>
+                <a href="#projects">Serious Games</a>
+                <a href="#publications">Publications</a>
+                <a href="#background">Background</a>
+                <a href="#expertise">Expertise</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="experiments" aria-labelledby="experiments-title">
+        <div class="container">
+            <h2 id="experiments-title">Selected AI Experiments</h2>
+            <div class="projects-grid">
+                <article class="project">
+                    <img class="project-image" alt="Two teams of five robots gather around a pile of gold coins." src="assets/dilemma.png" width="1536" height="672">
+                    <div class="project-content">
+                        <h3><a class="project-link" href="dilemma-eval/">Dilemma Eval<span aria-hidden="true"></span></a></h3>
+                        <p>Dilemma Eval pits OpenClaw against Hermes in a modified prisoner's dilemma to explore how AI agents navigate strategy building, trust, and competing incentives.</p>
+                    </div>
+                </article>
+                <article class="project">
+                    <img id="md-preview" class="project-image" alt="The MD Eval homepage asks whether AGENTS.md or SKILL.md makes a difference." src="assets/md-heading.png" width="1280" height="560">
+                    <div class="project-content">
+                        <h3><a class="project-link" href="md-eval/">MD Eval<span aria-hidden="true"></span></a></h3>
+                        <p>MD Eval measures how simple Markdown instructions can improve AI coding performance. An AI agent attempted 18 real-world coding tasks with and without six written rules. On the 13 tasks it solved every time, the agent took 46% less time and used 35% fewer tokens with the rules.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <section id="projects">
         <div class="container">
-            <h2>Selected Projects</h2>
+            <h2>Selected Serious Games</h2>
             <div class="projects-grid">
                 
                 <!-- Digital Well-being -->
                 <article class="project">
-                    <img src="https://i.ytimg.com/vi/R1hxYlu_2pI/maxresdefault.jpg" alt="Digital well-being curriculum session" class="project-image" onerror="this.style.background='linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)';">
+                    <img src="assets/project-2.jpeg" alt="Digital well-being curriculum session" class="project-image" onerror="this.style.background='linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)';">
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">Digital Well-being</span>
@@ -337,7 +555,7 @@
 
                 <!-- Handwashing with Ananse -->
                 <article class="project">
-                    <img src="https://res.cloudinary.com/engagement-lab-home/image/upload/f_auto,dpr_auto,w_800/v1/elab-home-v3.x/research/projects/clp8lxcpn000c6vlb8ub5det4" alt="Handwashing with Ananse illustration" class="project-image">
+                    <img src="assets/project-1.webp" alt="Handwashing with Ananse illustration" class="project-image">
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">Health</span>
@@ -352,7 +570,7 @@
                 
                 <!-- Hygiene with Chhota Bheem -->
                 <article class="project">
-                    <img src="https://res.cloudinary.com/engagement-lab-home/image/upload/v1/chhota-bheem/art/module1" alt="Hygiene with Chhota Bheem curriculum" class="project-image">
+                    <img src="assets/project-6.svg" alt="Hygiene with Chhota Bheem curriculum" class="project-image">
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">Health</span>
@@ -367,7 +585,7 @@
                 
                 <!-- Y-Adapt -->
                 <article class="project">
-                    <img src="https://www.climatecentre.org/wp-content/uploads/Youth-2.jpg" alt="Youth playing Y-Adapt climate adaptation game" class="project-image">
+                    <img src="assets/project-5.jpeg" alt="Youth playing Y-Adapt climate adaptation game" class="project-image">
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">Climate</span>
@@ -382,7 +600,7 @@
                 
                 <!-- WEF Cartoon-a-thon -->
                 <article class="project">
-                    <img src="https://assets.weforum.org/editor/YaPGowNAfeum2a8VA-8PKKBlEz7FWOEGjx7h8Xj5pXQ.png" alt="AI-generated cartoon for World Economic Forum climate discussions" class="project-image">
+                    <img src="assets/project-3.avif" alt="AI-generated cartoon for World Economic Forum climate discussions" class="project-image">
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">AI</span>
@@ -397,7 +615,7 @@
                 
                 <!-- Cabo Verde / World Bank -->
                 <article class="project">
-                    <img src="https://blogs.worldbank.org/content/dam/sites/blogs/img/detail/mgr/blog-game-gfdrr.jpg" alt="World Bank simulation game in action" class="project-image">
+                    <img src="assets/project-0.jpeg" alt="World Bank simulation game in action" class="project-image">
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">Simulation</span>
@@ -427,7 +645,7 @@
                 
                 <!-- DARPA Daedalus -->
                 <article class="project">
-                    <img src="https://www.argn.com/images/daedalus.jpg" alt="Daedalus ARG promotional image" class="project-image">
+                    <img src="assets/project-7.jpeg" alt="Daedalus ARG promotional image" class="project-image">
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">ARG</span>
@@ -442,7 +660,7 @@
                 
                 <!-- Get the Grade -->
                 <article class="project">
-                    <img src="https://ian.umces.edu/site/assets/files/2577/game21-489x1024.500x1046.png" alt="Get the Grade game being played at World Water Week" class="project-image">
+                    <img src="assets/project-4.png" alt="Get the Grade game being played at World Water Week" class="project-image">
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">Environment</span>
@@ -491,6 +709,41 @@
                     </div>
                 </article>
                 
+            </div>
+        </div>
+    </section>
+
+    <section id="publications">
+        <div class="container">
+            <h2>Publications</h2>
+            <ul class="publications">
+                <li>Hansen, P. R., Kim, C., &amp; Kimbrough, W. <cite><a href="https://academic.oup.com/jfec/article/22/1/224/6759403" target="_blank" rel="noopener noreferrer">Periodicity in Cryptocurrency Volatility and Liquidity.</a></cite> Journal of Financial Econometrics, 22(1), 224–251, 2024.</li>
+                <li>Harteveld, C., Kleinman, E., Rizzo, P., Schouten, D. G. M., Nguyen, T. H., Liberty, S., Kimbrough, W., et al. <cite><a href="https://dl.acm.org/doi/pdf/10.1145/3337722.3337731" target="_blank" rel="noopener noreferrer">Teamwork and Adaptation in Games (TAG): A Survey to Gauge Teamwork.</a></cite> Proceedings of the 14th International Conference on the Foundations of Digital Games, 2019. Honorable Mention.</li>
+                <li>Dawson, M. B., Kimbrough, W., et al. <cite><a href="https://web.archive.org/web/20251005040945/https://elabhome.blob.core.windows.net/resources/hwwa_evaluation.pdf" target="_blank" rel="noopener noreferrer">Handwashing with Ananse: Evaluating the Effectiveness of a Game-Based Handwashing Curriculum.</a></cite> Engagement Lab White Paper, 2019.</li>
+                <li>Seif El-Nasr, M., Harteveld, C., et al. <cite><a href="https://arxiv.org/pdf/2106.13740" target="_blank" rel="noopener noreferrer">Advancing Methodology for Social Science Research Using Alternate Reality Games.</a></cite> arXiv, 2021. DARPA-funded. Senior personnel: Liberty, S. and Kimbrough, W.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="background">
+        <div class="container">
+            <h2>Background</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Experience</h3>
+                    <ul>
+                        <li><strong>Consultant</strong> — 2017–Present<br><span style="color: var(--muted); font-size: 0.9rem;">World Bank, DARPA, Ripple, WEF, #HalfTheStory, Red Cross Red Crescent</span></li>
+                        <li><strong>Engagement Lab</strong> — 2014–2017<br><span style="color: var(--muted); font-size: 0.9rem;">Game Designer / Applied Researcher <span style="white-space:nowrap">/ Project Manager</span></span></li>
+                        <li><strong>Emerson College</strong> — 2015–2021<br><span style="color: var(--muted); font-size: 0.9rem;">Affiliated Faculty: Game Design, 3D Design, Animation</span></li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Education</h3>
+                    <ul>
+                        <li><strong>M.F.A., Media Art</strong><br><span style="color: var(--muted); font-size: 0.9rem;">Emerson College, 2014</span></li>
+                        <li><strong>B.A., American Studies</strong><br><span style="color: var(--muted); font-size: 0.9rem;">Brandeis University, 2005</span></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -547,53 +800,66 @@
         </div>
     </section>
 
-    <section id="publications">
-        <div class="container">
-            <h2>Publications</h2>
-            <div class="publications">
-                <div class="publication">
-                    <h3>Handwashing with Ananse – Evaluating the Effectiveness of a Game-Based Handwashing Curriculum</h3>
-                    <p class="publication-meta">Dawson et al. • Engagement Lab White Paper • 2019</p>
-                </div>
-                <div class="publication">
-                    <h3>Teamwork and Adaptation in Games (TAG): A Survey to Gauge Teamwork</h3>
-                    <p class="publication-meta">Harteveld et al. • ACM Foundations of Digital Games • 2019</p>
-                </div>
-                <div class="publication">
-                    <h3>Periodicity in Cryptocurrency Volatility and Liquidity</h3>
-                    <p class="publication-meta">Hansen, Kim, and Kimbrough • arXiv • 2021</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="background">
-        <div class="container">
-            <h2>Background</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Experience</h3>
-                    <ul>
-                        <li><strong>Consultant</strong> — 2017–Present<br><span style="color: var(--muted); font-size: 0.9rem;">World Bank, DARPA, Ripple, WEF, #HalfTheStory, Red Cross Red Crescent</span></li>
-                        <li><strong>Engagement Lab</strong> — 2014–2017<br><span style="color: var(--muted); font-size: 0.9rem;">Game Designer / Applied Researcher</span></li>
-                        <li><strong>Emerson College</strong> — 2015–2021<br><span style="color: var(--muted); font-size: 0.9rem;">Affiliated Faculty: Game Design, 3D Design, Animation</span></li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Education</h3>
-                    <ul>
-                        <li><strong>M.F.A., Visual and Media Arts</strong><br><span style="color: var(--muted); font-size: 0.9rem;">Emerson College, 2014</span></li>
-                        <li><strong>B.A., American Studies</strong><br><span style="color: var(--muted); font-size: 0.9rem;">Brandeis University, 2005</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <footer>
         <div class="container">
             <p>Wade Kimbrough • <a href="mailto:wade@wadekimbrough.com">wade@wadekimbrough.com</a> • <a href="https://linkedin.com/in/wadekimbrough/" target="_blank">LinkedIn</a></p>
         </div>
     </footer>
+    <script>
+        (() => {
+            const nav = document.querySelector('.section-nav');
+            const toggle = nav.querySelector('button');
+            const label = nav.querySelector('.current-section');
+            const links = [...nav.querySelectorAll('a')];
+            const sections = links.map(link => document.querySelector(link.hash));
+            let current = -1;
+
+            function updateSection() {
+                const edge = nav.offsetHeight;
+                let index = sections.findLastIndex(section => section.getBoundingClientRect().top <= edge + 64);
+                // The final sections can both fit onscreen when the page reaches its end.
+                if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+                    const target = links.findIndex(link => link.hash === location.hash);
+                    index = target >= 0 && sections[target].getBoundingClientRect().top >= edge - 2
+                        ? target : links.length - 1;
+                }
+                if (index === current) return;
+                links[current]?.removeAttribute('aria-current');
+                current = index;
+                links[current]?.setAttribute('aria-current', 'location');
+                label.textContent = links[current]?.textContent ?? '';
+            }
+
+            function closeMenu() {
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+            toggle.addEventListener('click', () => {
+                if (toggle.getAttribute('aria-expanded') === 'true') return closeMenu();
+                toggle.setAttribute('aria-expanded', 'true');
+                const menu = nav.querySelector('#section-links');
+                const overflow = menu.getBoundingClientRect().bottom - window.innerHeight;
+                if (overflow > 0) window.scrollBy({ top: overflow, behavior: 'instant' });
+            });
+            document.addEventListener('click', event => {
+                if (!toggle.contains(event.target)) closeMenu();
+            });
+            nav.addEventListener('focusout', event => {
+                if (!nav.contains(event.relatedTarget)) closeMenu();
+            });
+            nav.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                    closeMenu();
+                    toggle.focus();
+                }
+            });
+            window.matchMedia('(max-width: 46rem)').addEventListener('change', closeMenu);
+            window.addEventListener('resize', updateSection);
+            window.addEventListener('hashchange', updateSection);
+            window.addEventListener('scroll', updateSection, { passive: true });
+            window.addEventListener('load', updateSection);
+            nav.classList.add('ready');
+            updateSection();
+        })();
+    </script>
 </body>
 </html>
